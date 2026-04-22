@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Review — 3° ESO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --paper: #faf7f2;
+  --accent: #e05c2a;
+  --accent2: #2a7ee0;
+  --accent3: #2abf5c;
+  --accent4: #c02ab8;
+  --accent5: #e0b82a;
+  --soft: #f0ebe3;
+  --border: #d4cdc4;
+  --correct: #1a7a3e;
+  --wrong: #c0392b;
+  --correct-bg: #d4edda;
+  --wrong-bg: #f8d7da;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(26,26,46,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* NAV */
+.top-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.top-bar .logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.top-bar .logo span { color: var(--accent); }
+.score-display {
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.1);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.score-display strong { color: var(--accent5); }
+
+/* HERO */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(224,92,42,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 30%, rgba(42,126,224,0.12) 0%, transparent 60%);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -1px;
+  position: relative;
+  line-height: 1.1;
+}
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero p {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  opacity: 0.75;
+  position: relative;
+}
+
+/* SECTION NAV */
+.section-nav {
+  background: var(--soft);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.section-nav a {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  background: white;
+  border: 1.5px solid var(--border);
+  transition: all 0.2s;
+}
+.section-nav a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* MAIN */
+.main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* UNIT BLOCK */
+.unit {
+  margin-bottom: 2.5rem;
+  border-radius: var(--radius);
+  background: white;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.unit-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1.5px solid transparent;
+  transition: background 0.2s;
+}
+.unit-header:hover { background: var(--soft); }
+.unit-header.open { border-bottom-color: var(--border); }
+.unit-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.unit-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  flex: 1;
+  line-height: 1.3;
+}
+.unit-chevron {
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+.unit-header.open .unit-chevron { transform: rotate(180deg); }
+.unit-body {
+  display: none;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease;
+}
+.unit-body.open { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* COLORS per unit type */
+.tag-tenses  { background: #fde8de; color: #b83a10; }
+.tag-perfect { background: #dde8ff; color: #1550b8; }
+.tag-future  { background: #ddfaeb; color: #0e7e3e; }
+.tag-voice   { background: #f3ddff; color: #7a10b8; }
+.tag-cond    { background: #fff3dd; color: #b87c10; }
+.tag-quant   { background: #ddfdff; color: #0e7098; }
+.tag-modal   { background: #fdddf0; color: #b81070; }
+.tag-adj     { background: #eef3dd; color: #5a7010; }
+
+/* INSTRUCTIONS BOX */
+.instructions {
+  background: var(--soft);
+  border-left: 3px solid var(--border);
+  padding: 0.6rem 1rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 1.2rem;
+}
+
+/* EXERCISES */
+.exercise { margin-bottom: 1.6rem; }
+.exercise-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+  color: var(--ink);
+}
+.ex-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  opacity: 0.5;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* FILL-IN-THE-BLANK */
+.sentence {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.sentence .num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #aaa;
+  min-width: 18px;
+}
+.fill-input {
+  border: none;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 1px 4px;
+  min-width: 80px;
+  max-width: 160px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+  color: var(--ink);
+}
+.fill-input:focus { border-bottom-color: var(--accent2); }
+.fill-input.correct { border-bottom-color: var(--correct); color: var(--correct); }
+.fill-input.wrong   { border-bottom-color: var(--wrong);   color: var(--wrong); }
+
+/* SELECT DROPDOWN */
+.fill-select {
+  border: none;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 2px 4px;
+  outline: none;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.fill-select:focus { border-bottom-color: var(--accent2); }
+.fill-select.correct { border-bottom-color: var(--correct); color: var(--correct); }
+.fill-select.wrong   { border-bottom-color: var(--wrong);   color: var(--wrong); }
+
+/* BUTTON ROW */
+.btn-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 7px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.18s;
+}
+.btn-check { background: var(--ink); color: white; }
+.btn-check:hover { background: #2a2a4e; }
+.btn-reset { background: var(--soft); color: var(--ink); border: 1.5px solid var(--border); }
+.btn-reset:hover { background: var(--border); }
+.btn-show  { background: var(--soft); color: var(--accent); border: 1.5px solid #f0d8cf; }
+.btn-show:hover { background: #fde8de; }
+
+/* FEEDBACK */
+.feedback-row {
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: none;
+}
+.feedback-row.show { display: block; }
+.feedback-row.ok  { background: var(--correct-bg); color: var(--correct); }
+.feedback-row.err { background: var(--wrong-bg);   color: var(--wrong); }
+
+/* REWRITE EXERCISE */
+.rewrite-item { margin-bottom: 1rem; }
+.given-sentence {
+  font-size: 0.92rem;
+  color: #555;
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+.rewrite-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color: var(--ink);
+}
+.rewrite-input:focus { border-color: var(--accent2); }
+.rewrite-input.correct { border-color: var(--correct); background: var(--correct-bg); }
+.rewrite-input.wrong   { border-color: var(--wrong);   background: var(--wrong-bg); }
+
+/* ANSWER KEY PANEL */
+.answer-key {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+  display: none;
+  border: 1.5px dashed var(--border);
+}
+.answer-key.show { display: block; }
+.answer-key strong { color: var(--accent); }
+.answer-key ol { padding-left: 1.2rem; }
+.answer-key li { margin-bottom: 0.25rem; }
+
+/* PROGRESS BAR */
+.unit-progress {
+  height: 3px;
+  background: var(--soft);
+  margin-bottom: 0;
+}
+.unit-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* TABLE */
+.grammar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+.grammar-table th {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+}
+.grammar-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.grammar-table tr:nth-child(even) td { background: var(--soft); }
+
+/* REFERENCE BOX */
+.ref-box {
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid;
+}
+.ref-box.blue  { background: #eef3ff; border-color: var(--accent2); }
+.ref-box.green { background: #eefff5; border-color: var(--accent3); }
+.ref-box.orange{ background: #fff4ee; border-color: var(--accent); }
+.ref-box p { margin-bottom: 0.3rem; }
+.ref-box code { background: rgba(0,0,0,0.07); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+
+.divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
+
+/* SCROLL TOP */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem; right: 1.5rem;
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 50%; width: 42px; height: 42px;
+  cursor: pointer; font-size: 1.1rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  display: none;
+  z-index: 50;
+}
+.scroll-top.visible { display: flex; align-items: center; justify-content: center; }
+
+@media (max-width: 600px) {
+  .main { padding: 1rem 1rem 3rem; }
+  .unit-body { padding: 1rem; }
+  .sentence { font-size: 0.9rem; }
+  .fill-input { min-width: 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo">English <span>3°ESO</span></div>
+  <div class="score-display">Puntuación: <strong id="global-score">0</strong> / <strong id="global-total">0</strong></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Grammar<br><em>Exam Review</em></h1>
+  <p>3° ESO · A2–B1 Level · All tenses & structures</p>
+</div>
+
+<!-- SECTION NAV -->
+<div class="section-nav">
+  <a href="#u1">Tenses 1</a>
+  <a href="#u2">Present Perfect</a>
+  <a href="#u3">Past Perfect</a>
+  <a href="#u4">Future</a>
+  <a href="#u5">Future Continuous</a>
+  <a href="#u6">Comparatives</a>
+  <a href="#u7">Passive Voice</a>
+  <a href="#u8">1st Conditional</a>
+  <a href="#u9">Unless / If not</a>
+  <a href="#u10">2nd Conditional</a>
+  <a href="#u11">1st vs 2nd</a>
+  <a href="#u12">3rd Conditional</a>
+  <a href="#u13">Quantifiers</a>
+  <a href="#u14">Modal Verbs</a>
+</div>
+
+<!-- STUDENT INFO -->
+<div class="main" style="padding-bottom:0; padding-top:1.5rem;">
+  <div class="unit" id="student-info-box" style="background:#fff;">
+    <div class="unit-header open" style="cursor:default; border-bottom-color:var(--border);">
+      <span class="unit-tag" style="background:#e8eaff;color:#3a3ab8;">Alumno/a</span>
+      <span class="unit-title">Datos del alumno — rellena antes de empezar</span>
+    </div>
+    <div style="padding:1.2rem 1.5rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-end;">
+      <div style="flex:1;min-width:160px;">
+        <label style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;opacity:0.5;display:block;margin-bottom:4px;">Nombre</label>
+        <input id="stu-name" type="text" placeholder="Tu nombre" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;font-family:inherit;font-size:0.95rem;outline:none;" oninput="checkStudentInfo()">
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <label style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;opacity:0.5;display:block;margin-bottom:4px;">Apellidos</label>
+        <input id="stu-surname" type="text" placeholder="Tus apellidos" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;font-family:inherit;font-size:0.95rem;outline:none;" oninput="checkStudentInfo()">
+      </div>
+      <div style="flex:1;min-width:120px;">
+        <label style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;opacity:0.5;display:block;margin-bottom:4px;">Curso / Grupo</label>
+        <input id="stu-class" type="text" placeholder="Ej: 3°ESO A" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;font-family:inherit;font-size:0.95rem;outline:none;" oninput="checkStudentInfo()">
+      </div>
+    </div>
+  </div>
+</div><!-- /student info wrapper -->
+
+<div class="main">
+<div class="unit" id="u1">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u1"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u1')">
+    <span class="unit-tag tag-tenses">Tenses</span>
+    <span class="unit-title">Present Simple vs Continuous · Past Simple vs Continuous · Used to</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u1">
+
+    <div class="ref-box blue">
+      <p><strong>Present Simple:</strong> habits, facts → <code>I work / She works</code></p>
+      <p><strong>Present Continuous:</strong> now, temporary → <code>I am working / She is working</code></p>
+      <p><strong>Past Simple:</strong> finished past action → <code>I worked / She worked</code></p>
+      <p><strong>Past Continuous:</strong> in progress at a past moment → <code>I was working</code></p>
+      <p><strong>Used to:</strong> past habits (no longer true) → <code>I used to work there</code></p>
+    </div>
+
+    <div class="exercise" id="ex-u1-1">
+      <span class="ex-label">Exercise A — Fill in the blanks</span>
+      <div class="exercise-title">Complete with the correct form of the verb in brackets.</div>
+
+      <div class="sentence"><span class="num">1.</span> She <input class="fill-input" data-answer="works" placeholder="work"> every day at 8 am. (work)</div>
+      <div class="sentence"><span class="num">2.</span> Right now, they <input class="fill-input" data-answer="are studying" placeholder="study"> for the exam. (study)</div>
+      <div class="sentence"><span class="num">3.</span> We <input class="fill-input" data-answer="were watching" placeholder="watch"> TV when the lights went out. (watch)</div>
+      <div class="sentence"><span class="num">4.</span> He <input class="fill-input" data-answer="used to play" placeholder="play"> football every weekend. (used to / play)</div>
+      <div class="sentence"><span class="num">5.</span> I <input class="fill-input" data-answer="don't understand" placeholder="understand"> this problem. (not understand)</div>
+      <div class="sentence"><span class="num">6.</span> While Marta <input class="fill-input" data-answer="was cooking" placeholder="cook">, her brother arrived. (cook)</div>
+      <div class="sentence"><span class="num">7.</span> They <input class="fill-input" data-answer="used to live" placeholder="live"> in Madrid, but they moved to Barcelona. (used to / live)</div>
+      <div class="sentence"><span class="num">8.</span> Listen! Someone <input class="fill-input" data-answer="is knocking" placeholder="knock"> at the door. (knock)</div>
+      <div class="sentence"><span class="num">9.</span> He <input class="fill-input" data-answer="didn't use to eat" placeholder="eat"> vegetables as a child. (used to / not eat)</div>
+      <div class="sentence"><span class="num">10.</span> What <input class="fill-input" data-answer="were you doing" placeholder="do"> at 10 pm last night? (do)</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u1-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u1-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u1-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u1-1"></div>
+      <div class="answer-key" id="ans-u1-1">
+        <strong>Answer Key:</strong>
+        <ol><li>works</li><li>are studying</li><li>were watching</li><li>used to play</li><li>don't understand</li><li>was cooking</li><li>used to live</li><li>is knocking</li><li>didn't use to eat</li><li>were you doing</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u1-2">
+      <span class="ex-label">Exercise B — Choose the correct option</span>
+      <div class="exercise-title">Select the best tense for each sentence.</div>
+
+      <div class="sentence"><span class="num">1.</span> She
+        <select class="fill-select" data-answer="was reading">
+          <option value="">—</option>
+          <option>reads</option>
+          <option>was reading</option>
+          <option>used to read</option>
+        </select>
+        a book when I called her.
+      </div>
+      <div class="sentence"><span class="num">2.</span> I
+        <select class="fill-select" data-answer="used to hate">
+          <option value="">—</option>
+          <option>hate</option>
+          <option>am hating</option>
+          <option>used to hate</option>
+        </select>
+        coffee, but now I love it.
+      </div>
+      <div class="sentence"><span class="num">3.</span> Water
+        <select class="fill-select" data-answer="boils">
+          <option value="">—</option>
+          <option>boils</option>
+          <option>is boiling</option>
+          <option>boiled</option>
+        </select>
+        at 100°C.
+      </div>
+      <div class="sentence"><span class="num">4.</span> He
+        <select class="fill-select" data-answer="is always losing">
+          <option value="">—</option>
+          <option>always loses</option>
+          <option>is always losing</option>
+          <option>always lost</option>
+        </select>
+        his keys! (annoying habit)
+      </div>
+      <div class="sentence"><span class="num">5.</span> They
+        <select class="fill-select" data-answer="were playing">
+          <option value="">—</option>
+          <option>played</option>
+          <option>were playing</option>
+          <option>play</option>
+        </select>
+        tennis at 3 pm yesterday.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u1-2')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u1-2')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u1-2')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u1-2"></div>
+      <div class="answer-key" id="ans-u1-2">
+        <strong>Answer Key:</strong>
+        <ol><li>was reading</li><li>used to hate</li><li>boils</li><li>is always losing</li><li>were playing</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 2: PRESENT PERFECT vs PAST SIMPLE ===== -->
+<div class="unit" id="u2">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u2"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u2')">
+    <span class="unit-tag tag-perfect">Perfect</span>
+    <span class="unit-title">Present Perfect vs Past Simple</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u2">
+
+    <div class="ref-box blue">
+      <p><strong>Present Perfect:</strong> past action connected to now, life experience, unfinished time → <code>have/has + past participle</code></p>
+      <p>Signals: <em>already, yet, just, ever, never, since, for, recently</em></p>
+      <p><strong>Past Simple:</strong> finished past action with a specific time → <code>regular/irregular V2</code></p>
+      <p>Signals: <em>yesterday, last week, in 2010, ago, when</em></p>
+    </div>
+
+    <div class="exercise" id="ex-u2-1">
+      <span class="ex-label">Exercise A — Fill in the blanks</span>
+      <div class="exercise-title">Use Present Perfect or Past Simple.</div>
+
+      <div class="sentence"><span class="num">1.</span> I <input class="fill-input" data-answer="have never been" placeholder="never be"> to Japan.</div>
+      <div class="sentence"><span class="num">2.</span> She <input class="fill-input" data-answer="graduated" placeholder="graduate"> last June.</div>
+      <div class="sentence"><span class="num">3.</span> They <input class="fill-input" data-answer="have already finished" placeholder="already finish"> their homework.</div>
+      <div class="sentence"><span class="num">4.</span> We <input class="fill-input" data-answer="visited" placeholder="visit"> Paris in 2019.</div>
+      <div class="sentence"><span class="num">5.</span> <input class="fill-input" data-answer="Have you ever tried" placeholder="ever try"> sushi?</div>
+      <div class="sentence"><span class="num">6.</span> He <input class="fill-input" data-answer="hasn't called" placeholder="not call"> me yet.</div>
+      <div class="sentence"><span class="num">7.</span> When <input class="fill-input" data-answer="did you arrive" placeholder="arrive">?</div>
+      <div class="sentence"><span class="num">8.</span> I <input class="fill-input" data-answer="have lived" placeholder="live"> here since 2015.</div>
+      <div class="sentence"><span class="num">9.</span> She <input class="fill-input" data-answer="saw" placeholder="see"> that film three years ago.</div>
+      <div class="sentence"><span class="num">10.</span> We <input class="fill-input" data-answer="have just arrived" placeholder="just arrive"> home.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u2-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u2-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u2-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u2-1"></div>
+      <div class="answer-key" id="ans-u2-1">
+        <strong>Answer Key:</strong>
+        <ol><li>have never been</li><li>graduated</li><li>have already finished</li><li>visited</li><li>Have you ever tried</li><li>hasn't called</li><li>did you arrive</li><li>have lived</li><li>saw</li><li>have just arrived</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 3: PAST PERFECT vs PAST SIMPLE ===== -->
+<div class="unit" id="u3">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u3"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u3')">
+    <span class="unit-tag tag-perfect">Perfect</span>
+    <span class="unit-title">Past Simple vs Past Perfect</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u3">
+
+    <div class="ref-box blue">
+      <p><strong>Past Perfect:</strong> action completed <em>before</em> another past action → <code>had + past participle</code></p>
+      <p>Signals: <em>already, before, after, when, by the time, never, just</em></p>
+      <p><strong>Past Simple:</strong> the more recent past event</p>
+    </div>
+
+    <div class="exercise" id="ex-u3-1">
+      <span class="ex-label">Exercise A — Fill in the blanks</span>
+      <div class="exercise-title">Use Past Simple or Past Perfect.</div>
+
+      <div class="sentence"><span class="num">1.</span> When I arrived, she <input class="fill-input" data-answer="had already left" placeholder="already leave">.</div>
+      <div class="sentence"><span class="num">2.</span> He <input class="fill-input" data-answer="ate" placeholder="eat"> dinner before he <input class="fill-input" data-answer="went" placeholder="go"> to bed.</div>
+      <div class="sentence"><span class="num">3.</span> They <input class="fill-input" data-answer="had never seen" placeholder="never see"> snow before they <input class="fill-input" data-answer="moved" placeholder="move"> to Canada.</div>
+      <div class="sentence"><span class="num">4.</span> By the time we got there, the concert <input class="fill-input" data-answer="had finished" placeholder="finish">.</div>
+      <div class="sentence"><span class="num">5.</span> She <input class="fill-input" data-answer="recognised" placeholder="recognise"> him because she <input class="fill-input" data-answer="had met" placeholder="meet"> him before.</div>
+      <div class="sentence"><span class="num">6.</span> After they <input class="fill-input" data-answer="had studied" placeholder="study"> for hours, they <input class="fill-input" data-answer="took" placeholder="take"> a break.</div>
+      <div class="sentence"><span class="num">7.</span> I <input class="fill-input" data-answer="had forgotten" placeholder="forget"> my umbrella, so I got wet.</div>
+      <div class="sentence"><span class="num">8.</span> The thief <input class="fill-input" data-answer="had escaped" placeholder="escape"> before the police arrived.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u3-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u3-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u3-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u3-1"></div>
+      <div class="answer-key" id="ans-u3-1">
+        <strong>Answer Key:</strong>
+        <ol><li>had already left</li><li>ate / went</li><li>had never seen / moved</li><li>had finished</li><li>recognised / had met</li><li>had studied / took</li><li>had forgotten</li><li>had escaped</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 4: FUTURE FORMS ===== -->
+<div class="unit" id="u4">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u4"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u4')">
+    <span class="unit-tag tag-future">Future</span>
+    <span class="unit-title">Will · Be going to · Present Simple · Present Continuous (Future uses)</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u4">
+
+    <div class="ref-box green">
+      <p><strong>will:</strong> prediction (no evidence), spontaneous decision, promise → <code>will + infinitive</code></p>
+      <p><strong>be going to:</strong> intention/plan, prediction with evidence → <code>am/is/are going to + inf.</code></p>
+      <p><strong>Present Simple (future):</strong> fixed schedule/timetable → <code>The train leaves at 9.</code></p>
+      <p><strong>Present Continuous (future):</strong> personal arrangement → <code>I'm meeting her tonight.</code></p>
+    </div>
+
+    <div class="exercise" id="ex-u4-1">
+      <span class="ex-label">Exercise A — Choose the correct future form</span>
+      <div class="exercise-title">Select the best option for each context.</div>
+
+      <div class="sentence"><span class="num">1.</span> "I'm thirsty." — "I
+        <select class="fill-select" data-answer="will get">
+          <option value="">—</option>
+          <option>am going to get</option>
+          <option>will get</option>
+          <option>get</option>
+        </select>
+        you some water." (spontaneous decision)
+      </div>
+      <div class="sentence"><span class="num">2.</span> Look at those clouds! It
+        <select class="fill-select" data-answer="is going to rain">
+          <option value="">—</option>
+          <option>will rain</option>
+          <option>is going to rain</option>
+          <option>rains</option>
+        </select>
+        soon. (evidence)
+      </div>
+      <div class="sentence"><span class="num">3.</span> The film
+        <select class="fill-select" data-answer="starts">
+          <option value="">—</option>
+          <option>will start</option>
+          <option>is going to start</option>
+          <option>starts</option>
+        </select>
+        at 8:30 pm. (timetable)
+      </div>
+      <div class="sentence"><span class="num">4.</span> We
+        <select class="fill-select" data-answer="are having">
+          <option value="">—</option>
+          <option>will have</option>
+          <option>are going to have</option>
+          <option>are having</option>
+        </select>
+        a party next Saturday. (personal arrangement)
+      </div>
+      <div class="sentence"><span class="num">5.</span> She
+        <select class="fill-select" data-answer="is going to study">
+          <option value="">—</option>
+          <option>will study</option>
+          <option>is going to study</option>
+          <option>studies</option>
+        </select>
+        medicine — she's already applied. (intention)
+      </div>
+      <div class="sentence"><span class="num">6.</span> I think robots
+        <select class="fill-select" data-answer="will replace">
+          <option value="">—</option>
+          <option>will replace</option>
+          <option>are going to replace</option>
+          <option>replace</option>
+        </select>
+        many jobs in the future. (prediction, no evidence)
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u4-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u4-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u4-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u4-1"></div>
+      <div class="answer-key" id="ans-u4-1">
+        <strong>Answer Key:</strong>
+        <ol><li>will get</li><li>is going to rain</li><li>starts</li><li>are having</li><li>is going to study</li><li>will replace</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u4-2">
+      <span class="ex-label">Exercise B — Fill in with the correct future form</span>
+      <div class="exercise-title">Use will, be going to, Present Simple, or Present Continuous.</div>
+
+      <div class="sentence"><span class="num">1.</span> Don't worry! I <input class="fill-input" data-answer="will help" placeholder="help"> you carry the bags.</div>
+      <div class="sentence"><span class="num">2.</span> They <input class="fill-input" data-answer="are travelling" placeholder="travel"> around Asia next summer. They've already bought the tickets.</div>
+      <div class="sentence"><span class="num">3.</span> The next bus <input class="fill-input" data-answer="leaves" placeholder="leave"> at 10:15.</div>
+      <div class="sentence"><span class="num">4.</span> I <input class="fill-input" data-answer="am visiting" placeholder="visit"> my grandparents this weekend. We arranged it last week.</div>
+      <div class="sentence"><span class="num">5.</span> I promise I <input class="fill-input" data-answer="won't tell" placeholder="not tell"> anyone.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u4-2')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u4-2')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u4-2')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u4-2"></div>
+      <div class="answer-key" id="ans-u4-2">
+        <strong>Answer Key:</strong>
+        <ol><li>will help</li><li>are travelling</li><li>leaves</li><li>am visiting</li><li>won't tell</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 5: FUTURE CONTINUOUS ===== -->
+<div class="unit" id="u5">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u5"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u5')">
+    <span class="unit-tag tag-future">Future</span>
+    <span class="unit-title">Future Continuous</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u5">
+
+    <div class="ref-box green">
+      <p><strong>Future Continuous:</strong> action in progress at a specific future moment → <code>will be + verb-ing</code></p>
+      <p>Use for: interrupted future action, polite enquiries about plans</p>
+      <p>Example: <em>At 8 pm tomorrow, I will be having dinner.</em></p>
+    </div>
+
+    <div class="exercise" id="ex-u5-1">
+      <span class="ex-label">Exercise A — Fill in with Future Continuous</span>
+      <div class="sentence"><span class="num">1.</span> This time next week, I <input class="fill-input" data-answer="will be lying" placeholder="lie"> on a beach. (lie)</div>
+      <div class="sentence"><span class="num">2.</span> At midnight, they <input class="fill-input" data-answer="will be sleeping" placeholder="sleep">. (sleep)</div>
+      <div class="sentence"><span class="num">3.</span> Don't call me at 3 pm — I <input class="fill-input" data-answer="will be attending" placeholder="attend"> a meeting. (attend)</div>
+      <div class="sentence"><span class="num">4.</span> She <input class="fill-input" data-answer="will be studying" placeholder="study"> all night for the exam. (study)</div>
+      <div class="sentence"><span class="num">5.</span> Will you <input class="fill-input" data-answer="be using" placeholder="use"> the car tomorrow? (use)</div>
+      <div class="sentence"><span class="num">6.</span> By tomorrow evening, he <input class="fill-input" data-answer="will be flying" placeholder="fly"> to New York. (fly)</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u5-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u5-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u5-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u5-1"></div>
+      <div class="answer-key" id="ans-u5-1">
+        <strong>Answer Key:</strong>
+        <ol><li>will be lying</li><li>will be sleeping</li><li>will be attending</li><li>will be studying</li><li>be using</li><li>will be flying</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 6: COMPARATIVES ===== -->
+<div class="unit" id="u6">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u6"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u6')">
+    <span class="unit-tag tag-adj">Adjectives</span>
+    <span class="unit-title">Adjectives &amp; Adverbs — Comparatives &amp; Superlatives</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u6">
+
+    <div class="ref-box orange">
+      <p><strong>Short adj.:</strong> <code>-er than</code> · <code>the -est</code> → fast → faster / fastest</p>
+      <p><strong>Long adj.:</strong> <code>more … than</code> · <code>the most …</code> → beautiful → more beautiful / the most beautiful</p>
+      <p><strong>Irregulars:</strong> good/well → better / best · bad → worse / worst · far → farther / farthest</p>
+      <p><strong>Adverbs:</strong> same rules → quickly → more quickly / most quickly</p>
+      <p><strong>As … as:</strong> equality → <code>as fast as</code> · inequality → <code>not as fast as</code></p>
+    </div>
+
+    <div class="exercise" id="ex-u6-1">
+      <span class="ex-label">Exercise A — Fill in the comparative or superlative</span>
+      <div class="sentence"><span class="num">1.</span> Madrid is <input class="fill-input" data-answer="bigger than" placeholder="big"> Barcelona.</div>
+      <div class="sentence"><span class="num">2.</span> This is <input class="fill-input" data-answer="the most interesting" placeholder="interesting"> book I've ever read.</div>
+      <div class="sentence"><span class="num">3.</span> He runs <input class="fill-input" data-answer="faster than|as fast as" placeholder="fast"> his brother.</div>
+      <div class="sentence"><span class="num">4.</span> Today's test was <input class="fill-input" data-answer="worse than" placeholder="bad"> yesterday's.</div>
+      <div class="sentence"><span class="num">5.</span> She is <input class="fill-input" data-answer="as tall as|taller than" placeholder="tall"> her mother.</div>
+      <div class="sentence"><span class="num">6.</span> This is <input class="fill-input" data-answer="the worst" placeholder="bad"> film I've ever seen!</div>
+      <div class="sentence"><span class="num">7.</span> My phone is not <input class="fill-input" data-answer="as expensive as" placeholder="expensive"> yours.</div>
+      <div class="sentence"><span class="num">8.</span> August is <input class="fill-input" data-answer="the hottest" placeholder="hot"> month of the year.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u6-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u6-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u6-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u6-1"></div>
+      <div class="answer-key" id="ans-u6-1">
+        <strong>Answer Key:</strong>
+        <ol><li>bigger than</li><li>the most interesting</li><li>faster than</li><li>worse than</li><li>as tall as</li><li>the worst</li><li>as expensive as</li><li>the hottest</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 7: PASSIVE VOICE ===== -->
+<div class="unit" id="u7">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u7"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u7')">
+    <span class="unit-tag tag-voice">Passive</span>
+    <span class="unit-title">Passive Voice — Present Simple &amp; Past Simple</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u7">
+
+    <div class="ref-box blue">
+      <p><strong>Present Simple Passive:</strong> <code>am/is/are + past participle</code></p>
+      <p><strong>Past Simple Passive:</strong> <code>was/were + past participle</code></p>
+      <p>Active: <em>They make chocolate in Belgium.</em> → Passive: <em>Chocolate is made in Belgium.</em></p>
+    </div>
+
+    <div class="exercise" id="ex-u7-2">
+      <span class="ex-label">Exercise A — Fill in with the correct passive form</span>
+      <div class="exercise-title">Use the verb in brackets in the passive voice.</div>
+
+      <div class="sentence"><span class="num">1.</span> This bridge <input class="fill-input" data-answer="was built" placeholder="build"> in 1890. (build)</div>
+      <div class="sentence"><span class="num">2.</span> Thousands of cars <input class="fill-input" data-answer="are produced" placeholder="produce"> in this factory every year. (produce)</div>
+      <div class="sentence"><span class="num">3.</span> The windows <input class="fill-input" data-answer="were broken" placeholder="break"> by the storm. (break)</div>
+      <div class="sentence"><span class="num">4.</span> Spanish <input class="fill-input" data-answer="is spoken" placeholder="speak"> in 20 countries. (speak)</div>
+      <div class="sentence"><span class="num">5.</span> The Eiffel Tower <input class="fill-input" data-answer="was built" placeholder="build"> in 1889. (build)</div>
+      <div class="sentence"><span class="num">6.</span> This magazine <input class="fill-input" data-answer="is published" placeholder="publish"> every week. (publish)</div>
+      <div class="sentence"><span class="num">7.</span> The suspect <input class="fill-input" data-answer="was arrested" placeholder="arrest"> by the police last night. (arrest)</div>
+      <div class="sentence"><span class="num">8.</span> These phones <input class="fill-input" data-answer="are made" placeholder="make"> in South Korea. (make)</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u7-2')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u7-2')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u7-2')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u7-2"></div>
+      <div class="answer-key" id="ans-u7-2">
+        <strong>Answer Key:</strong>
+        <ol><li>was built</li><li>are produced</li><li>were broken</li><li>is spoken</li><li>was built</li><li>is published</li><li>was arrested</li><li>are made</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u7-3">
+      <span class="ex-label">Exercise B — Active or Passive? Choose the correct form</span>
+      <div class="exercise-title">Select the correct form of the verb — decide whether the sentence needs an active or passive form.</div>
+
+      <div class="sentence"><span class="num">1.</span> Leonardo da Vinci
+        <select class="fill-select" data-answer="painted">
+          <option value="">—</option>
+          <option>painted</option>
+          <option>was painted</option>
+        </select>
+        the Mona Lisa.
+      </div>
+      <div class="sentence"><span class="num">2.</span> The Mona Lisa
+        <select class="fill-select" data-answer="was painted">
+          <option value="">—</option>
+          <option>painted</option>
+          <option>was painted</option>
+        </select>
+        by Leonardo da Vinci.
+      </div>
+      <div class="sentence"><span class="num">3.</span> Rice
+        <select class="fill-select" data-answer="is eaten">
+          <option value="">—</option>
+          <option>eats</option>
+          <option>is eaten</option>
+        </select>
+        by millions of people every day.
+      </div>
+      <div class="sentence"><span class="num">4.</span> My parents
+        <select class="fill-select" data-answer="bought">
+          <option value="">—</option>
+          <option>bought</option>
+          <option>were bought</option>
+        </select>
+        a new car last month.
+      </div>
+      <div class="sentence"><span class="num">5.</span> This letter
+        <select class="fill-select" data-answer="was written">
+          <option value="">—</option>
+          <option>wrote</option>
+          <option>was written</option>
+        </select>
+        in 1850.
+      </div>
+      <div class="sentence"><span class="num">6.</span> The students
+        <select class="fill-select" data-answer="cleaned">
+          <option value="">—</option>
+          <option>cleaned</option>
+          <option>were cleaned</option>
+        </select>
+        the classroom after school.
+      </div>
+      <div class="sentence"><span class="num">7.</span> English
+        <select class="fill-select" data-answer="is taught">
+          <option value="">—</option>
+          <option>teaches</option>
+          <option>is taught</option>
+        </select>
+        in schools all over the world.
+      </div>
+      <div class="sentence"><span class="num">8.</span> The film director
+        <select class="fill-select" data-answer="directed">
+          <option value="">—</option>
+          <option>directed</option>
+          <option>was directed</option>
+        </select>
+        three Oscar-winning films.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u7-3')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u7-3')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u7-3')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u7-3"></div>
+      <div class="answer-key" id="ans-u7-3">
+        <strong>Answer Key:</strong>
+        <ol><li>painted (active)</li><li>was painted (passive)</li><li>is eaten (passive)</li><li>bought (active)</li><li>was written (passive)</li><li>cleaned (active)</li><li>is taught (passive)</li><li>directed (active)</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 8: 1ST CONDITIONAL ===== -->
+<div class="unit" id="u8">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u8"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u8')">
+    <span class="unit-tag tag-cond">Conditionals</span>
+    <span class="unit-title">First Conditional — if &amp; unless</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u8">
+
+    <div class="ref-box orange">
+      <p><strong>1st Conditional:</strong> real/possible future situations</p>
+      <p><code>If + Present Simple, will + infinitive</code></p>
+      <p>Example: <em>If it rains, I will stay at home.</em></p>
+      <p><strong>Unless</strong> = if not → <em>Unless you hurry, you will miss the bus.</em></p>
+    </div>
+
+    <div class="exercise" id="ex-u8-1">
+      <span class="ex-label">Exercise A — Complete the 1st Conditional</span>
+      <div class="sentence"><span class="num">1.</span> If you <input class="fill-input" data-answer="study" placeholder="study"> hard, you <input class="fill-input" data-answer="will pass" placeholder="pass"> the exam.</div>
+      <div class="sentence"><span class="num">2.</span> Unless she <input class="fill-input" data-answer="apologises" placeholder="apologise">, I <input class="fill-input" data-answer="won't forgive" placeholder="forgive"> her.</div>
+      <div class="sentence"><span class="num">3.</span> If they <input class="fill-input" data-answer="don't hurry" placeholder="not hurry">, they <input class="fill-input" data-answer="will miss" placeholder="miss"> the bus.</div>
+      <div class="sentence"><span class="num">4.</span> We <input class="fill-input" data-answer="will go" placeholder="go"> to the beach if the weather <input class="fill-input" data-answer="is" placeholder="be"> good.</div>
+      <div class="sentence"><span class="num">5.</span> Unless you <input class="fill-input" data-answer="eat" placeholder="eat"> breakfast, you <input class="fill-input" data-answer="will be" placeholder="be"> hungry later.</div>
+      <div class="sentence"><span class="num">6.</span> If he <input class="fill-input" data-answer="calls" placeholder="call">, <input class="fill-input" data-answer="tell" placeholder="tell"> him I'm busy.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u8-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u8-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u8-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u8-1"></div>
+      <div class="answer-key" id="ans-u8-1">
+        <strong>Answer Key:</strong>
+        <ol><li>study / will pass</li><li>apologises / won't forgive</li><li>don't hurry / will miss</li><li>will go / is</li><li>eat / will be</li><li>calls / tell</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 9: IF / UNLESS REFORMULATION ===== -->
+<div class="unit" id="u9">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u9"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u9')">
+    <span class="unit-tag tag-cond">Conditionals</span>
+    <span class="unit-title">Reformulation: if ↔ unless</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u9">
+
+    <div class="ref-box orange">
+      <p><strong>unless = if not</strong></p>
+      <p><em>Unless you hurry, you'll be late.</em> = <em>If you don't hurry, you'll be late.</em></p>
+      <p><em>If you don't eat well, you'll get sick.</em> = <em>Unless you eat well, you'll get sick.</em></p>
+    </div>
+
+    <div class="exercise" id="ex-u9-1">
+      <span class="ex-label">Exercise A — Rewrite using unless or if</span>
+
+      <div class="rewrite-item">
+        <div class="given-sentence">1. If you don't water the plants, they will die.</div>
+        <input class="rewrite-input" data-answer="Unless you water the plants, they will die." placeholder="Unless ...">
+      </div>
+      <div class="rewrite-item">
+        <div class="given-sentence">2. Unless he wears a coat, he'll be cold.</div>
+        <input class="rewrite-input" data-answer="If he doesn't wear a coat, he'll be cold." placeholder="If he ...">
+      </div>
+      <div class="rewrite-item">
+        <div class="given-sentence">3. If she doesn't revise, she'll fail the test.</div>
+        <input class="rewrite-input" data-answer="Unless she revises, she'll fail the test." placeholder="Unless she ...">
+      </div>
+      <div class="rewrite-item">
+        <div class="given-sentence">4. Unless we leave now, we'll miss the train.</div>
+        <input class="rewrite-input" data-answer="If we don't leave now, we'll miss the train." placeholder="If we ...">
+      </div>
+      <div class="rewrite-item">
+        <div class="given-sentence">5. If you don't tell me the truth, I won't help you.</div>
+        <input class="rewrite-input" data-answer="Unless you tell me the truth, I won't help you." placeholder="Unless you ...">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u9-1')">Show Answers</button>
+        <button class="btn btn-reset" onclick="resetRewrite('ex-u9-1')">Reset</button>
+      </div>
+      <div class="answer-key" id="ans-u9-1">
+        <strong>Answer Key:</strong>
+        <ol>
+          <li>Unless you water the plants, they will die.</li>
+          <li>If he doesn't wear a coat, he'll be cold.</li>
+          <li>Unless she revises, she'll fail the test.</li>
+          <li>If we don't leave now, we'll miss the train.</li>
+          <li>Unless you tell me the truth, I won't help you.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 10: 2ND CONDITIONAL ===== -->
+<div class="unit" id="u10">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u10"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u10')">
+    <span class="unit-tag tag-cond">Conditionals</span>
+    <span class="unit-title">Second Conditional</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u10">
+
+    <div class="ref-box orange">
+      <p><strong>2nd Conditional:</strong> imaginary/unlikely present or future situations</p>
+      <p><code>If + Past Simple, would + infinitive</code></p>
+      <p>Note: use <strong>were</strong> (not was) for all persons in formal use</p>
+      <p>Example: <em>If I had more time, I would travel the world.</em></p>
+    </div>
+
+    <div class="exercise" id="ex-u10-1">
+      <span class="ex-label">Exercise A — Complete the 2nd Conditional</span>
+      <div class="sentence"><span class="num">1.</span> If I <input class="fill-input" data-answer="were" placeholder="be"> you, I <input class="fill-input" data-answer="would apologise" placeholder="apologise">.</div>
+      <div class="sentence"><span class="num">2.</span> She <input class="fill-input" data-answer="would buy" placeholder="buy"> a sports car if she <input class="fill-input" data-answer="had" placeholder="have"> enough money.</div>
+      <div class="sentence"><span class="num">3.</span> If they <input class="fill-input" data-answer="lived" placeholder="live"> closer, we <input class="fill-input" data-answer="would see" placeholder="see"> them more often.</div>
+      <div class="sentence"><span class="num">4.</span> What <input class="fill-input" data-answer="would you do" placeholder="do"> if you <input class="fill-input" data-answer="won" placeholder="win"> the lottery?</div>
+      <div class="sentence"><span class="num">5.</span> If I <input class="fill-input" data-answer="knew" placeholder="know"> the answer, I <input class="fill-input" data-answer="would tell" placeholder="tell"> you.</div>
+      <div class="sentence"><span class="num">6.</span> He <input class="fill-input" data-answer="wouldn't be" placeholder="not be"> so tired if he <input class="fill-input" data-answer="went" placeholder="go"> to bed earlier.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u10-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u10-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u10-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u10-1"></div>
+      <div class="answer-key" id="ans-u10-1">
+        <strong>Answer Key:</strong>
+        <ol><li>were / would apologise</li><li>would buy / had</li><li>lived / would see</li><li>would you do / won</li><li>knew / would tell</li><li>wouldn't be / went</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 11: 1ST vs 2ND CONDITIONAL ===== -->
+<div class="unit" id="u11">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u11"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u11')">
+    <span class="unit-tag tag-cond">Conditionals</span>
+    <span class="unit-title">1st vs 2nd Conditional — Contrast</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u11">
+
+    <table class="grammar-table">
+      <tr><th></th><th>1st Conditional</th><th>2nd Conditional</th></tr>
+      <tr><td><strong>Meaning</strong></td><td>Real/possible</td><td>Imaginary/unlikely</td></tr>
+      <tr><td><strong>Form</strong></td><td>If + Present Simple, will + inf.</td><td>If + Past Simple, would + inf.</td></tr>
+      <tr><td><strong>Example</strong></td><td>If it rains, I'll stay home. (it might rain)</td><td>If I were a bird, I would fly. (impossible)</td></tr>
+    </table>
+
+    <div class="exercise" id="ex-u11-1">
+      <span class="ex-label">Exercise A — One verb is given. Conjugate the other correctly.</span>
+      <div class="exercise-title">One verb in each sentence is already conjugated. Complete the other gap using the correct conditional form.</div>
+
+      <div class="sentence"><span class="num">1.</span> If she <input class="fill-input" data-answer="studies" placeholder="study">, she will pass the exam.</div>
+      <div class="sentence"><span class="num">2.</span> If I had a dog, I <input class="fill-input" data-answer="would walk" placeholder="walk"> it every day.</div>
+      <div class="sentence"><span class="num">3.</span> If it <input class="fill-input" data-answer="doesn't rain" placeholder="not rain">, we'll have the party outside.</div>
+      <div class="sentence"><span class="num">4.</span> He would travel the world if he <input class="fill-input" data-answer="didn't have to" placeholder="not have to"> work.</div>
+      <div class="sentence"><span class="num">5.</span> If you <input class="fill-input" data-answer="are" placeholder="be"> late again, the teacher will be angry.</div>
+      <div class="sentence"><span class="num">6.</span> If I <input class="fill-input" data-answer="were" placeholder="be"> taller, I would play basketball.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u11-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u11-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u11-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u11-1"></div>
+      <div class="answer-key" id="ans-u11-1">
+        <strong>Answer Key:</strong>
+        <ol><li>studies (1st)</li><li>would walk (2nd)</li><li>doesn't rain (1st)</li><li>didn't have to (2nd)</li><li>are (1st)</li><li>were (2nd)</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u11-2">
+      <span class="ex-label">Exercise B — Read the context and complete both gaps.</span>
+      <div class="exercise-title">Use the context clue before each sentence to decide whether to use the 1st or 2nd conditional, then fill in both verbs.</div>
+
+      <div class="rewrite-item">
+        <div class="given-sentence">Mary never does homework. If she <span style="color:#555">___</span> (do) her homework every day, her marks <span style="color:#555">___</span> (improve).</div>
+        <div class="sentence" style="margin-top:0.4rem">
+          If she <input class="fill-input" data-answer="did" placeholder="do"> her homework every day, her marks <input class="fill-input" data-answer="would improve" placeholder="improve">.
+        </div>
+      </div>
+
+      <div class="rewrite-item">
+        <div class="given-sentence">It might rain this afternoon. If it <span style="color:#555">___</span> (rain), we <span style="color:#555">___</span> (not go) to the park.</div>
+        <div class="sentence" style="margin-top:0.4rem">
+          If it <input class="fill-input" data-answer="rains" placeholder="rain">, we <input class="fill-input" data-answer="won't go" placeholder="not go"> to the park.
+        </div>
+      </div>
+
+      <div class="rewrite-item">
+        <div class="given-sentence">Tom is very shy. If he <span style="color:#555">___</span> (not be) so shy, he <span style="color:#555">___</span> (have) more friends.</div>
+        <div class="sentence" style="margin-top:0.4rem">
+          If he <input class="fill-input" data-answer="weren't" placeholder="not be"> so shy, he <input class="fill-input" data-answer="would have" placeholder="have"> more friends.
+        </div>
+      </div>
+
+      <div class="rewrite-item">
+        <div class="given-sentence">Sarah is thinking about studying abroad. If she <span style="color:#555">___</span> (go) to London, her English <span style="color:#555">___</span> (improve) a lot.</div>
+        <div class="sentence" style="margin-top:0.4rem">
+          If she <input class="fill-input" data-answer="goes" placeholder="go"> to London, her English <input class="fill-input" data-answer="will improve" placeholder="improve"> a lot.
+        </div>
+      </div>
+
+      <div class="rewrite-item">
+        <div class="given-sentence">I don't have enough money. If I <span style="color:#555">___</span> (have) more money, I <span style="color:#555">___</span> (buy) a motorbike.</div>
+        <div class="sentence" style="margin-top:0.4rem">
+          If I <input class="fill-input" data-answer="had" placeholder="have"> more money, I <input class="fill-input" data-answer="would buy" placeholder="buy"> a motorbike.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u11-2')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u11-2')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u11-2')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u11-2"></div>
+      <div class="answer-key" id="ans-u11-2">
+        <strong>Answer Key:</strong>
+        <ol>
+          <li>did / would improve (2nd — imaginary: she never does it)</li>
+          <li>rains / won't go (1st — possible: it might rain)</li>
+          <li>weren't / would have (2nd — imaginary: he is shy)</li>
+          <li>goes / will improve (1st — possible: she's considering it)</li>
+          <li>had / would buy (2nd — imaginary: she doesn't have the money)</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 12: 3RD CONDITIONAL ===== -->
+<div class="unit" id="u12">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u12"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u12')">
+    <span class="unit-tag tag-cond">Conditionals</span>
+    <span class="unit-title">Third Conditional</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u12">
+
+    <div class="ref-box orange">
+      <p><strong>3rd Conditional:</strong> imaginary past — something that didn't happen</p>
+      <p><code>If + Past Perfect, would have + past participle</code></p>
+      <p>Example: <em>If I had studied harder, I would have passed the exam.</em> (but I didn't study → I failed)</p>
+    </div>
+
+    <div class="exercise" id="ex-u12-1">
+      <span class="ex-label">Exercise A — Complete with 3rd Conditional</span>
+      <div class="sentence"><span class="num">1.</span> If she <input class="fill-input" data-answer="had set" placeholder="set"> her alarm, she <input class="fill-input" data-answer="wouldn't have been" placeholder="not be"> late.</div>
+      <div class="sentence"><span class="num">2.</span> We <input class="fill-input" data-answer="would have won" placeholder="win"> the match if Tom <input class="fill-input" data-answer="hadn't been" placeholder="not be"> injured.</div>
+      <div class="sentence"><span class="num">3.</span> If you <input class="fill-input" data-answer="had told" placeholder="tell"> me earlier, I <input class="fill-input" data-answer="would have helped" placeholder="help"> you.</div>
+      <div class="sentence"><span class="num">4.</span> He <input class="fill-input" data-answer="wouldn't have got" placeholder="not get"> wet if he <input class="fill-input" data-answer="had taken" placeholder="take"> an umbrella.</div>
+      <div class="sentence"><span class="num">5.</span> If they <input class="fill-input" data-answer="had left" placeholder="leave"> earlier, they <input class="fill-input" data-answer="would have caught" placeholder="catch"> the train.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u12-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u12-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u12-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u12-1"></div>
+      <div class="answer-key" id="ans-u12-1">
+        <strong>Answer Key:</strong>
+        <ol><li>had set / wouldn't have been</li><li>would have won / hadn't been</li><li>had told / would have helped</li><li>wouldn't have got / had taken</li><li>had left / would have caught</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 13: QUANTIFIERS ===== -->
+<div class="unit" id="u13">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u13"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u13')">
+    <span class="unit-tag tag-quant">Quantifiers</span>
+    <span class="unit-title">Quantifiers &amp; Articles: lots of · too much · too many · enough · a few · a little · a / an / the</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u13">
+
+    <table class="grammar-table">
+      <tr><th>Quantifier</th><th>Use with</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>lots of / a lot of</strong></td><td>countable &amp; uncountable</td><td>large quantity</td><td>lots of books / lots of water</td></tr>
+      <tr><td><strong>too many</strong></td><td>countable plural</td><td>excessive (problem)</td><td>too many cars</td></tr>
+      <tr><td><strong>too much</strong></td><td>uncountable</td><td>excessive (problem)</td><td>too much noise</td></tr>
+      <tr><td><strong>enough</strong></td><td>countable &amp; uncountable</td><td>sufficient quantity</td><td>enough time / enough apples</td></tr>
+      <tr><td><strong>a few</strong></td><td>countable plural</td><td>small quantity (positive)</td><td>a few friends</td></tr>
+      <tr><td><strong>a little</strong></td><td>uncountable</td><td>small quantity (positive)</td><td>a little milk</td></tr>
+      <tr><td><strong>a / an</strong></td><td>singular countable (first mention)</td><td>indefinite article</td><td>a dog / an apple</td></tr>
+      <tr><td><strong>the</strong></td><td>singular &amp; plural (specific/known)</td><td>definite article</td><td>the dog / the apples</td></tr>
+    </table>
+
+    <div class="exercise" id="ex-u13-1">
+      <span class="ex-label">Exercise A — Choose the correct quantifier</span>
+
+      <div class="sentence"><span class="num">1.</span> There are
+        <select class="fill-select" data-answer="too many">
+          <option value="">—</option>
+          <option>too much</option>
+          <option>too many</option>
+          <option>a little</option>
+        </select>
+        people in this room.
+      </div>
+      <div class="sentence"><span class="num">2.</span> She drinks
+        <select class="fill-select" data-answer="too much">
+          <option value="">—</option>
+          <option>too many</option>
+          <option>too much</option>
+          <option>a few</option>
+        </select>
+        coffee.
+      </div>
+      <div class="sentence"><span class="num">3.</span> Can I have
+        <select class="fill-select" data-answer="a little">
+          <option value="">—</option>
+          <option>a few</option>
+          <option>a little</option>
+          <option>too many</option>
+        </select>
+        sugar in my tea?
+      </div>
+      <div class="sentence"><span class="num">4.</span> We have
+        <select class="fill-select" data-answer="a few">
+          <option value="">—</option>
+          <option>a little</option>
+          <option>a few</option>
+          <option>too much</option>
+        </select>
+        minutes before the bus comes.
+      </div>
+      <div class="sentence"><span class="num">5.</span> I don't have
+        <select class="fill-select" data-answer="enough">
+          <option value="">—</option>
+          <option>too much</option>
+          <option>enough</option>
+          <option>lots of</option>
+        </select>
+        money to buy that jacket.
+      </div>
+      <div class="sentence"><span class="num">6.</span> She has
+        <select class="fill-select" data-answer="lots of">
+          <option value="">—</option>
+          <option>a little</option>
+          <option>too many</option>
+          <option>lots of</option>
+        </select>
+        experience in this field.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u13-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u13-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u13-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u13-1"></div>
+      <div class="answer-key" id="ans-u13-1">
+        <strong>Answer Key:</strong>
+        <ol><li>too many</li><li>too much</li><li>a little</li><li>a few</li><li>enough</li><li>lots of</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u13-2">
+      <span class="ex-label">Exercise B — Fill in with a quantifier</span>
+      <div class="sentence"><span class="num">1.</span> I ate <input class="fill-input" data-answer="too much" placeholder="?"> chocolate and felt sick.</div>
+      <div class="sentence"><span class="num">2.</span> Could you lend me <input class="fill-input" data-answer="a few" placeholder="?"> books to read?</div>
+      <div class="sentence"><span class="num">3.</span> We have <input class="fill-input" data-answer="enough" placeholder="?"> chairs for everyone.</div>
+      <div class="sentence"><span class="num">4.</span> There's <input class="fill-input" data-answer="a little" placeholder="?"> milk left — just enough for cereal.</div>
+      <div class="sentence"><span class="num">5.</span> He makes <input class="fill-input" data-answer="too many" placeholder="?"> spelling mistakes.</div>
+      <div class="sentence"><span class="num">6.</span> She has <input class="fill-input" data-answer="lots of" placeholder="?"> friends at school.</div>
+      <div class="sentence"><span class="num">7.</span> I only have <input class="fill-input" data-answer="a little" placeholder="?"> time before the exam — I'll read my notes quickly.</div>
+      <div class="sentence"><span class="num">8.</span> There are <input class="fill-input" data-answer="too many" placeholder="?"> advertisements on TV these days.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u13-2')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u13-2')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u13-2')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u13-2"></div>
+      <div class="answer-key" id="ans-u13-2">
+        <strong>Answer Key:</strong>
+        <ol><li>too much</li><li>a few</li><li>enough</li><li>a little</li><li>too many</li><li>lots of</li><li>a little</li><li>too many</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u13-3">
+      <span class="ex-label">Exercise C — Articles: a, an or the</span>
+      <div class="exercise-title">Choose the correct article. Some gaps may need no article (—).</div>
+
+      <div class="sentence"><span class="num">1.</span> I saw
+        <select class="fill-select" data-answer="a">
+          <option value="">—</option>
+          <option>a</option>
+          <option>an</option>
+          <option>the</option>
+        </select>
+        dog in the park yesterday.
+      </div>
+      <div class="sentence"><span class="num">2.</span>
+        <select class="fill-select" data-answer="The">
+          <option value="">—</option>
+          <option>A</option>
+          <option>An</option>
+          <option>The</option>
+        </select>
+        dog was barking at a cat.
+      </div>
+      <div class="sentence"><span class="num">3.</span> She wants to be
+        <select class="fill-select" data-answer="an">
+          <option value="">—</option>
+          <option>a</option>
+          <option>an</option>
+          <option>the</option>
+        </select>
+        engineer when she grows up.
+      </div>
+      <div class="sentence"><span class="num">4.</span> Can you pass me
+        <select class="fill-select" data-answer="the">
+          <option value="">—</option>
+          <option>a</option>
+          <option>an</option>
+          <option>the</option>
+        </select>
+        salt, please? (specific, on the table)
+      </div>
+      <div class="sentence"><span class="num">5.</span> I love
+        <select class="fill-select" data-answer="—">
+          <option value="">—</option>
+          <option>a</option>
+          <option>the</option>
+          <option>—</option>
+        </select>
+        music. (general)
+      </div>
+      <div class="sentence"><span class="num">6.</span> He is
+        <select class="fill-select" data-answer="the">
+          <option value="">—</option>
+          <option>a</option>
+          <option>an</option>
+          <option>the</option>
+        </select>
+        best student in the class.
+      </div>
+      <div class="sentence"><span class="num">7.</span> We visited
+        <select class="fill-select" data-answer="an">
+          <option value="">—</option>
+          <option>a</option>
+          <option>an</option>
+          <option>the</option>
+        </select>
+        old castle last weekend.
+      </div>
+      <div class="sentence"><span class="num">8.</span>
+        <select class="fill-select" data-answer="The">
+          <option value="">—</option>
+          <option>A</option>
+          <option>An</option>
+          <option>The</option>
+        </select>
+        Moon goes around the Earth.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u13-3')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u13-3')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u13-3')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u13-3"></div>
+      <div class="answer-key" id="ans-u13-3">
+        <strong>Answer Key:</strong>
+        <ol><li>a (first mention)</li><li>The (already known)</li><li>an (before vowel sound)</li><li>the (specific item)</li><li>— (no article with general uncountable)</li><li>the (superlative)</li><li>an (before vowel sound)</li><li>The (unique object)</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 14: MODAL VERBS ===== -->
+<div class="unit" id="u14">
+  <div class="unit-progress"><div class="unit-progress-fill" id="prog-u14"></div></div>
+  <div class="unit-header" onclick="toggleUnit('u14')">
+    <span class="unit-tag tag-modal">Modals</span>
+    <span class="unit-title">Modal Verbs: can · could · should · must · have to · need to · needn't</span>
+    <span class="unit-chevron">▼</span>
+  </div>
+  <div class="unit-body" id="body-u14">
+
+    <table class="grammar-table">
+      <tr><th>Modal</th><th>Use</th><th>Example</th></tr>
+      <tr><td><strong>can / can't</strong></td><td>ability (present), permission, possibility</td><td>I can swim. You can't park here.</td></tr>
+      <tr><td><strong>could / couldn't</strong></td><td>ability (past), polite request, possibility</td><td>She could run fast. Could you help me?</td></tr>
+      <tr><td><strong>should / shouldn't</strong></td><td>advice, recommendation</td><td>You should see a doctor.</td></tr>
+      <tr><td><strong>must / mustn't</strong></td><td>strong obligation / prohibition (no option)</td><td>You must wear a seatbelt. You mustn't smoke here.</td></tr>
+      <tr><td><strong>have to / don't have to</strong></td><td>external obligation / no obligation (it's not necessary)</td><td>I have to work on Saturdays. You don't have to come.</td></tr>
+      <tr><td><strong>need to / needn't</strong></td><td>necessity / no necessity</td><td>You need to book in advance. You needn't bring food.</td></tr>
+    </table>
+
+    <div class="exercise" id="ex-u14-1">
+      <span class="ex-label">Exercise A — Choose the correct modal</span>
+
+      <div class="sentence"><span class="num">1.</span> You
+        <select class="fill-select" data-answer="mustn't">
+          <option value="">—</option>
+          <option>don't have to</option>
+          <option>mustn't</option>
+          <option>needn't</option>
+        </select>
+        use your phone during the exam.
+      </div>
+      <div class="sentence"><span class="num">2.</span> You
+        <select class="fill-select" data-answer="don't have to">
+          <option value="">—</option>
+          <option>mustn't</option>
+          <option>don't have to</option>
+          <option>can't</option>
+        </select>
+        wear a tie — it's not compulsory.
+      </div>
+      <div class="sentence"><span class="num">3.</span> She
+        <select class="fill-select" data-answer="should">
+          <option value="">—</option>
+          <option>must</option>
+          <option>should</option>
+          <option>could</option>
+        </select>
+        go to bed earlier — she looks tired.
+      </div>
+      <div class="sentence"><span class="num">4.</span>
+        <select class="fill-select" data-answer="Could">
+          <option value="">—</option>
+          <option>Must</option>
+          <option>Should</option>
+          <option>Could</option>
+        </select>
+        you open the window, please?
+      </div>
+      <div class="sentence"><span class="num">5.</span> Passengers
+        <select class="fill-select" data-answer="must">
+          <option value="">—</option>
+          <option>should</option>
+          <option>must</option>
+          <option>can</option>
+        </select>
+        fasten their seatbelts during take-off.
+      </div>
+      <div class="sentence"><span class="num">6.</span> I
+        <select class="fill-select" data-answer="couldn't">
+          <option value="">—</option>
+          <option>can't</option>
+          <option>couldn't</option>
+          <option>shouldn't</option>
+        </select>
+        sleep last night — it was too hot.
+      </div>
+      <div class="sentence"><span class="num">7.</span> You
+        <select class="fill-select" data-answer="needn't">
+          <option value="">—</option>
+          <option>mustn't</option>
+          <option>needn't</option>
+          <option>can't</option>
+        </select>
+        bring a dictionary — I have one you can borrow.
+      </div>
+      <div class="sentence"><span class="num">8.</span> In Spain, you
+        <select class="fill-select" data-answer="have to">
+          <option value="">—</option>
+          <option>must</option>
+          <option>have to</option>
+          <option>need to</option>
+        </select>
+        carry an ID card.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u14-1')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u14-1')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u14-1')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u14-1"></div>
+      <div class="answer-key" id="ans-u14-1">
+        <strong>Answer Key:</strong>
+        <ol><li>mustn't</li><li>don't have to</li><li>should</li><li>Could</li><li>must</li><li>couldn't</li><li>needn't</li><li>have to</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u14-b">
+      <span class="ex-label">Exercise B — Choose the correct modal from the box</span>
+      <div class="exercise-title">Select the best option. More than one answer may seem possible — think carefully about the meaning.</div>
+
+      <div class="sentence"><span class="num">1.</span> Look at that sky — you
+        <select class="fill-select" data-answer="should">
+          <option value="">—</option>
+          <option>must</option>
+          <option>should</option>
+          <option>need to</option>
+          <option>can</option>
+        </select>
+        take an umbrella.
+      </div>
+      <div class="sentence"><span class="num">2.</span> This area is dangerous at night. You
+        <select class="fill-select" data-answer="shouldn't">
+          <option value="">—</option>
+          <option>don't have to</option>
+          <option>needn't</option>
+          <option>shouldn't</option>
+          <option>couldn't</option>
+        </select>
+        walk alone.
+      </div>
+      <div class="sentence"><span class="num">3.</span> The entrance is free today, so you
+        <select class="fill-select" data-answer="don't have to">
+          <option value="">—</option>
+          <option>mustn't</option>
+          <option>don't have to</option>
+          <option>can't</option>
+          <option>shouldn't</option>
+        </select>
+        pay.
+      </div>
+      <div class="sentence"><span class="num">4.</span> When I was five, I
+        <select class="fill-select" data-answer="couldn't">
+          <option value="">—</option>
+          <option>can't</option>
+          <option>couldn't</option>
+          <option>mustn't</option>
+          <option>shouldn't</option>
+        </select>
+        read, but I could count very well.
+      </div>
+      <div class="sentence"><span class="num">5.</span> The doctor said I
+        <select class="fill-select" data-answer="must|need to">
+          <option value="">—</option>
+          <option>must</option>
+          <option>need to</option>
+          <option>should</option>
+          <option>can</option>
+        </select>
+        do more exercise.
+      </div>
+      <div class="sentence"><span class="num">6.</span>
+        <select class="fill-select" data-answer="Can">
+          <option value="">—</option>
+          <option>Must</option>
+          <option>Should</option>
+          <option>Can</option>
+          <option>Need to</option>
+        </select>
+        I use your pen for a moment?
+      </div>
+      <div class="sentence"><span class="num">7.</span> All employees
+        <select class="fill-select" data-answer="have to">
+          <option value="">—</option>
+          <option>must</option>
+          <option>have to</option>
+          <option>need to</option>
+          <option>should</option>
+        </select>
+        wear a badge. It's company policy.
+      </div>
+      <div class="sentence"><span class="num">8.</span> You
+        <select class="fill-select" data-answer="needn't">
+          <option value="">—</option>
+          <option>mustn't</option>
+          <option>needn't</option>
+          <option>can't</option>
+          <option>shouldn't</option>
+        </select>
+        call me tonight — send me a message instead.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkSelect('ex-u14-b')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetSelect('ex-u14-b')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u14-b')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u14-b"></div>
+      <div class="answer-key" id="ans-u14-b">
+        <strong>Answer Key:</strong>
+        <ol><li>should</li><li>shouldn't</li><li>don't have to</li><li>couldn't</li><li>must / need to</li><li>Can</li><li>have to</li><li>needn't</li></ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="exercise" id="ex-u14-2">
+      <span class="ex-label">Exercise C — Fill in with the correct modal</span>
+      <div class="sentence"><span class="num">1.</span> He <input class="fill-input" data-answer="can" placeholder="?"> speak three languages — he's brilliant!</div>
+      <div class="sentence"><span class="num">2.</span> You <input class="fill-input" data-answer="shouldn't" placeholder="?"> eat so much sugar — it's bad for you.</div>
+      <div class="sentence"><span class="num">3.</span> I <input class="fill-input" data-answer="need to" placeholder="?"> buy a new jacket before winter.</div>
+      <div class="sentence"><span class="num">4.</span> You <input class="fill-input" data-answer="can't|mustn't" placeholder="?"> park here — there's a no-parking sign.</div>
+      <div class="sentence"><span class="num">5.</span> Students <input class="fill-input" data-answer="don't have to" placeholder="?"> wear a uniform at this school.</div>
+      <div class="sentence"><span class="num">6.</span> When I was young, I <input class="fill-input" data-answer="could" placeholder="?"> run very fast.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-check" onclick="checkFill('ex-u14-2')">Check ✓</button>
+        <button class="btn btn-reset" onclick="resetFill('ex-u14-2')">Reset</button>
+        <button class="btn btn-show" onclick="toggleAnswers('ans-u14-2')">Show Answers</button>
+      </div>
+      <div class="feedback-row" id="fb-ex-u14-2"></div>
+      <div class="answer-key" id="ans-u14-2">
+        <strong>Answer Key:</strong>
+        <ol><li>can</li><li>shouldn't</li><li>need to</li><li>can't / mustn't</li><li>don't have to</li><li>could</li></ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- SUBMIT SECTION -->
+<div style="max-width:900px;margin:0 auto;padding:0 1.5rem 4rem;">
+  <div class="unit" style="background:#fff;">
+    <div class="unit-header open" style="cursor:default;border-bottom-color:var(--border);">
+      <span class="unit-tag" style="background:#ddfaeb;color:#0e7e3e;">Envío</span>
+      <span class="unit-title">Enviar resultados al profesor</span>
+    </div>
+    <div style="padding:1.2rem 1.5rem;">
+      <p style="font-size:0.88rem;color:#555;margin-bottom:1rem;">Cuando hayas completado y corregido todas las actividades, pulsa el botón para enviar tu informe de resultados.</p>
+      <div id="submit-warning" style="display:none;background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:10px 14px;font-size:0.85rem;color:#856404;margin-bottom:1rem;">
+        ⚠️ Completa tu nombre, apellidos y curso antes de enviar.
+      </div>
+      <button class="btn btn-check" id="submit-btn" onclick="submitResults()" style="font-size:0.95rem;padding:10px 28px;">📤 Enviar respuestas</button>
+      <div id="submit-ok" style="display:none;margin-top:1rem;background:var(--correct-bg);color:var(--correct);border-radius:8px;padding:10px 14px;font-size:0.88rem;">
+        ✅ Informe enviado correctamente. ¡Buen trabajo!
+      </div>
+      <div id="submit-error" style="display:none;margin-top:1rem;background:var(--wrong-bg);color:var(--wrong);border-radius:8px;padding:10px 14px;font-size:0.88rem;">
+        ❌ Error al enviar. Comprueba tu conexión o avisa al profesor.
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ===== TOGGLE UNIT =====
+function toggleUnit(id) {
+  const body = document.getElementById('body-' + id);
+  const h = document.querySelector(`#${id} .unit-header`);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  h.classList.toggle('open', !isOpen);
+}
+
+// ===== NORMALIZE =====
+function normalize(str) {
+  return str.trim().toLowerCase().replace(/['']/g,"'").replace(/\s+/g,' ');
+}
+
+// Check if any answer in pipe-separated list matches
+function matchesAnswer(val, dataAnswer) {
+  return dataAnswer.split('|').map(a => normalize(a)).includes(normalize(val));
+}
+
+// ===== LOCK EXERCISE after Show Answers =====
+function lockExercise(exId) {
+  const ex = document.getElementById(exId);
+  if (!ex) return;
+  ex.querySelectorAll('.fill-input, .rewrite-input').forEach(inp => {
+    inp.disabled = true;
+    inp.style.opacity = '0.7';
+    inp.style.cursor = 'not-allowed';
+  });
+  ex.querySelectorAll('.fill-select').forEach(sel => {
+    sel.disabled = true;
+    sel.style.opacity = '0.7';
+    sel.style.cursor = 'not-allowed';
+  });
+  ex.querySelectorAll('.btn-check, .btn-reset').forEach(btn => {
+    btn.disabled = true;
+    btn.style.opacity = '0.4';
+    btn.style.cursor = 'not-allowed';
+  });
+}
+
+// ===== CHECK FILL-IN — shows ✓ / ✗ per item, no answer revealed =====
+function checkFill(exId) {
+  const ex = document.getElementById(exId);
+  const inputs = ex.querySelectorAll('.fill-input');
+  let correct = 0, wrong = 0, empty = 0;
+  inputs.forEach(inp => {
+    if (inp.disabled) return;
+    const val = inp.value.trim();
+    if (!val) { empty++; return; }
+    if (matchesAnswer(val, inp.dataset.answer)) {
+      inp.classList.add('correct'); inp.classList.remove('wrong'); correct++;
+    } else {
+      inp.classList.add('wrong'); inp.classList.remove('correct'); wrong++;
+    }
+  });
+  const total = correct + wrong;
+  const fb = document.getElementById('fb-' + exId);
+  if (fb && total > 0) {
+    let msg = `✓ ${correct} correcta${correct!==1?'s':''} · ✗ ${wrong} incorrecta${wrong!==1?'s':''}`;
+    if (empty > 0) msg += ` · ${empty} sin responder`;
+    fb.textContent = msg;
+    fb.className = 'feedback-row show ' + (wrong === 0 && empty === 0 ? 'ok' : 'err');
+  }
+  updateGlobalScore();
+}
+
+function checkSelect(exId) {
+  const ex = document.getElementById(exId);
+  const selects = ex.querySelectorAll('.fill-select');
+  let correct = 0, wrong = 0, empty = 0;
+  selects.forEach(sel => {
+    if (sel.disabled) return;
+    const val = sel.value;
+    if (!val) { empty++; return; }
+    if (matchesAnswer(val, sel.dataset.answer)) {
+      sel.classList.add('correct'); sel.classList.remove('wrong'); correct++;
+    } else {
+      sel.classList.add('wrong'); sel.classList.remove('correct'); wrong++;
+    }
+  });
+  const total = correct + wrong;
+  const fb = document.getElementById('fb-' + exId);
+  if (fb && total > 0) {
+    let msg = `✓ ${correct} correcta${correct!==1?'s':''} · ✗ ${wrong} incorrecta${wrong!==1?'s':''}`;
+    if (empty > 0) msg += ` · ${empty} sin responder`;
+    fb.textContent = msg;
+    fb.className = 'feedback-row show ' + (wrong === 0 && empty === 0 ? 'ok' : 'err');
+  }
+  updateGlobalScore();
+}
+
+// ===== RESET =====
+function resetFill(exId) {
+  const ex = document.getElementById(exId);
+  if (!ex) return;
+  ex.querySelectorAll('.fill-input').forEach(inp => {
+    inp.value = ''; inp.className = 'fill-input';
+  });
+  const fb = document.getElementById('fb-' + exId);
+  if (fb) { fb.className = 'feedback-row'; fb.textContent = ''; }
+}
+
+function resetSelect(exId) {
+  const ex = document.getElementById(exId);
+  if (!ex) return;
+  ex.querySelectorAll('.fill-select').forEach(sel => {
+    sel.value = ''; sel.className = 'fill-select';
+  });
+  const fb = document.getElementById('fb-' + exId);
+  if (fb) { fb.className = 'feedback-row'; fb.textContent = ''; }
+}
+
+function resetRewrite(exId) {
+  const ex = document.getElementById(exId);
+  if (!ex) return;
+  ex.querySelectorAll('.rewrite-input').forEach(inp => {
+    inp.value = ''; inp.className = 'rewrite-input';
+  });
+}
+
+// ===== TOGGLE ANSWERS — locks exercise when opened =====
+function toggleAnswers(ansId) {
+  const panel = document.getElementById(ansId);
+  const wasHidden = !panel.classList.contains('show');
+  panel.classList.toggle('show');
+  const btn = event.target;
+  if (panel.classList.contains('show')) {
+    btn.textContent = 'Hide Answers';
+    // Derive exercise id from answer panel id: ans-XXX → ex-XXX
+    const exId = ansId.replace(/^ans-/, 'ex-');
+    lockExercise(exId);
+  } else {
+    btn.textContent = 'Show Answers';
+  }
+}
+
+// ===== GLOBAL SCORE =====
+function updateGlobalScore() {
+  const allCorrect = document.querySelectorAll('.fill-input.correct, .fill-select.correct').length;
+  const allWrong   = document.querySelectorAll('.fill-input.wrong,   .fill-select.wrong').length;
+  document.getElementById('global-score').textContent = allCorrect;
+  document.getElementById('global-total').textContent = allCorrect + allWrong;
+}
+
+// ===== STUDENT INFO CHECK =====
+function checkStudentInfo() {
+  const n = document.getElementById('stu-name').value.trim();
+  const s = document.getElementById('stu-surname').value.trim();
+  const c = document.getElementById('stu-class').value.trim();
+  return !!(n && s && c);
+}
+
+// ===== BUILD REPORT =====
+function buildReport() {
+  const name    = document.getElementById('stu-name').value.trim();
+  const surname = document.getElementById('stu-surname').value.trim();
+  const cls     = document.getElementById('stu-class').value.trim();
+
+  let lines = [];
+  lines.push(`INFORME DE RESULTADOS — English Grammar Review 3° ESO`);
+  lines.push(`========================================================`);
+  lines.push(`Alumno/a: ${name} ${surname}`);
+  lines.push(`Curso / Grupo: ${cls}`);
+  lines.push(`Fecha: ${new Date().toLocaleString('es-ES')}`);
+  lines.push(``);
+
+  // Collect all exercises
+  const exercises = document.querySelectorAll('.exercise');
+  exercises.forEach(ex => {
+    const label = ex.querySelector('.ex-label');
+    const title = ex.querySelector('.exercise-title');
+    const exLabel = (label ? label.textContent.trim() : '') + (title ? ' — ' + title.textContent.trim() : '');
+    lines.push(`--- ${ex.id} | ${exLabel} ---`);
+
+    // fill inputs
+    ex.querySelectorAll('.fill-input').forEach((inp, i) => {
+      const answered = inp.value.trim() || '(sin respuesta)';
+      const status = inp.classList.contains('correct') ? '✓' : inp.classList.contains('wrong') ? '✗' : '?';
+      lines.push(`  Campo ${i+1}: "${answered}" ${status}`);
+    });
+    // selects
+    ex.querySelectorAll('.fill-select').forEach((sel, i) => {
+      const answered = sel.value || '(sin respuesta)';
+      const status = sel.classList.contains('correct') ? '✓' : sel.classList.contains('wrong') ? '✗' : '?';
+      lines.push(`  Selección ${i+1}: "${answered}" ${status}`);
+    });
+    // rewrite
+    ex.querySelectorAll('.rewrite-input').forEach((inp, i) => {
+      const answered = inp.value.trim() || '(sin respuesta)';
+      lines.push(`  Rewrite ${i+1}: "${answered}"`);
+    });
+    lines.push(``);
+  });
+
+  // Summary
+  const totalCorrect = document.querySelectorAll('.fill-input.correct, .fill-select.correct').length;
+  const totalWrong   = document.querySelectorAll('.fill-input.wrong, .fill-select.wrong').length;
+  lines.push(`========================================================`);
+  lines.push(`RESUMEN: ${totalCorrect} correctas · ${totalWrong} incorrectas`);
+
+  return lines.join('\n');
+}
+
+// ===== SUBMIT via Google Apps Script =====
+// INSTRUCCIÓN: Sustituye la URL de abajo por la URL de tu Web App de Google Apps Script
+const APPS_SCRIPT_URL = 'https://cconmor020-wq.github.io/english-3eso/';
+
+async function submitResults() {
+  if (!checkStudentInfo()) {
+    document.getElementById('submit-warning').style.display = 'block';
+    return;
+  }
+  document.getElementById('submit-warning').style.display = 'none';
+
+  const name    = document.getElementById('stu-name').value.trim();
+  const surname = document.getElementById('stu-surname').value.trim();
+  const cls     = document.getElementById('stu-class').value.trim();
+  const totalCorrect = document.querySelectorAll('.fill-input.correct, .fill-select.correct').length;
+  const totalWrong   = document.querySelectorAll('.fill-input.wrong, .fill-select.wrong').length;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Enviando...';
+
+  // Build structured report object
+  const exercises = [];
+  document.querySelectorAll('.exercise').forEach(ex => {
+    const label = ex.querySelector('.ex-label');
+    const title = ex.querySelector('.exercise-title');
+    const exTitle = (label ? label.textContent.trim() : ex.id) + (title ? ' — ' + title.textContent.trim() : '');
+    const items = [];
+    ex.querySelectorAll('.fill-input').forEach((inp, i) => {
+      items.push({
+        type: 'fill',
+        index: i + 1,
+        answer: inp.value.trim() || '(sin respuesta)',
+        status: inp.classList.contains('correct') ? 'correct' : inp.classList.contains('wrong') ? 'wrong' : 'unchecked'
+      });
+    });
+    ex.querySelectorAll('.fill-select').forEach((sel, i) => {
+      items.push({
+        type: 'select',
+        index: i + 1,
+        answer: sel.value || '(sin respuesta)',
+        status: sel.classList.contains('correct') ? 'correct' : sel.classList.contains('wrong') ? 'wrong' : 'unchecked'
+      });
+    });
+    if (items.length > 0) exercises.push({ id: ex.id, title: exTitle, items });
+  });
+
+  const payload = {
+    name, surname, cls,
+    date: new Date().toLocaleString('es-ES'),
+    totalCorrect, totalWrong,
+    exercises
+  };
+
+  try {
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    document.getElementById('submit-ok').style.display = 'block';
+    btn.textContent = '✅ Enviado';
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = '📤 Enviar respuestas';
+    document.getElementById('submit-error').style.display = 'block';
+  }
+}
+
+// ===== SCROLL TOP =====
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  btn.classList.toggle('visible', window.scrollY > 300);
+});
+
+// ===== OPEN FIRST UNIT ON LOAD =====
+window.addEventListener('DOMContentLoaded', () => {
+  toggleUnit('u1');
+});
+</script>
+</body>
+</html>
